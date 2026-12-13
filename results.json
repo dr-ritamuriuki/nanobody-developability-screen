@@ -1,0 +1,20 @@
+{
+  "panel_size": 40,
+  "verdicts": {
+    "deprioritise": 18,
+    "engineer": 14,
+    "progress": 8
+  },
+  "median_liability_points": 9.5,
+  "candidates_with_free_cysteine": 13,
+  "candidates_with_glycosylation_site": 4,
+  "most_common_reasons": {
+    "liability points": 25,
+    "unpaired cysteine in a CDR": 13,
+    "pI . outside .-.": 13,
+    "hydrophobic binding face": 6,
+    "N-linked sequon in a CDR": 4
+  },
+  "liability_hits_total": 115,
+  "liability_hits_in_cdr": 78
+}
