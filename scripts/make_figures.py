@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -15,9 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from devscreen.liabilities import liability_table   # noqa: E402
-from devscreen.screen import screen, triage         # noqa: E402
-from make_panel import build_panel                  # noqa: E402
+from make_panel import build_panel
+
+from devscreen.liabilities import liability_table
+from devscreen.screen import screen, triage
 
 OUT = ROOT / "figures"
 OUT.mkdir(exist_ok=True)
@@ -125,14 +127,14 @@ def main() -> int:
             reason_counts[key] = reason_counts.get(key, 0) + 1
 
     summary = {
-        "panel_size": int(len(table)),
+        "panel_size": len(table),
         "verdicts": {k: len(v) for k, v in groups.items()},
         "median_liability_points": float(table["liability_points"].median()),
         "candidates_with_free_cysteine": int(table["has_free_cysteine"].sum()),
         "candidates_with_glycosylation_site": int(table["has_glycosylation_site"].sum()),
         "most_common_reasons": dict(sorted(reason_counts.items(),
                                            key=lambda kv: -kv[1])[:6]),
-        "liability_hits_total": int(len(liabs)),
+        "liability_hits_total": len(liabs),
         "liability_hits_in_cdr": int((liabs["region"] == "CDR").sum()),
     }
     (ROOT / "results.json").write_text(json.dumps(summary, indent=2) + "\n")
